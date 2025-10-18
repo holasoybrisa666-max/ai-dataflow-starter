@@ -1,0 +1,26 @@
+
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<title>AI DataFlow • Admin</title>
+<link rel="stylesheet" href="/static/style.css"/>
+</head><body>
+<div class="container">
+  <h1>Admin • Last 50 Records</h1>
+  <table>
+    <thead><tr><th>ID</th><th>Timestamp (UTC)</th><th>Sentiment</th><th>Summary</th><th>Input (truncated)</th></tr></thead>
+    <tbody>
+      {% for r in rows %}
+      <tr>
+        <td>{{ r.id }}</td>
+        <td>{{ r.timestamp }}</td>
+        <td>{{ r.sentiment }}</td>
+        <td>{{ r.ai_summary }}</td>
+        <td title="{{ r.user_input }}">{{ r.user_input[:80] }}{% if r.user_input|length>80 %}…{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <a class="admin-link" href="/">← Back</a>
+</div>
+</body></html>

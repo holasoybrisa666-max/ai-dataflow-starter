@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>AI DataFlow • Ingest</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+<div class="container">
+  <h1>AI DataFlow</h1>
+  <p class="sub">Summarize & classify sentiment, then log to DB and forward to n8n → Google Sheets.</p>
+
+  <form id="ingest-form">
+    <!-- 隐藏的客户ID -->
+    <input type="hidden" id="org_id" value="1"/>
+
+    <textarea id="text" rows="6" placeholder="Type a customer message..."></textarea>
+    <button type="submit">Analyze & Save</button>
+  </form>
+
+  <div id="result"></div>
+  <a class="admin-link" href="/admin">Open Admin</a>
+</div>
+
+<script>
+const form = document.getElementById('ingest-form');
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const text = document.getElementById('text').value.trim();
+  const org_id = document.getElementById('org_id').value;
+  const box = document.getElementById('result');
+
+  if (!text) {
+    box.innerHTML = '<div class="card error">Please enter a message.</div>';
+    return;
+  }
+
+  box.innerHTML = '<div class="card">⏳ Analyzing...</div>';
+
+  try {
+    const res = await fetch('/api/ingest', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ text, org_id })
+    });
+
+    const data = await res.json();
+
+    if (res.ok) {
+      box.innerHTML = `
+        <div class="card">
+          <b>Summary:</b> ${data.summary}<br/>
+          <b>Sentiment:</b> ${data.sentiment}<br/>
+          <b>Category:</b> ${data.category}<br/>
+          <b>Keywords:</b> ${data.keywords.join(', ')}<br/>
+          <hr/>
+           Saved to DB & forwarded to n8n.
+        </div>`;
+    } else {
+      box.innerHTML = `<div class="card error">❌ ${data.error || 'Error'}</div>`;
+    }
+  } catch (err) {
+    box.innerHTML = `<div class="card error">❌ Request failed: ${err.message}</div>`;
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{
+  "name": "AI DataFlow \u2192 Google Sheets",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ai-dataflow",
+        "options": {}
+      },
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        280,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "sheetId": "your-google-sheet-id",
+        "range": "Sheet1!A:F",
+        "options": {
+          "valueInputMode": "RAW"
+        },
+        "data": "={{ [{ Timestamp: $json[\"timestamp\"], Text: $json[\"text\"], Summary: $json[\"summary\"], Sentiment: $json[\"sentiment\"], ID: $json[\"id\"], IP: $json[\"ip\"] }] }}"
+      },
+      "name": "Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 3,
+      "position": [
+        560,
+        300
+      ],
+      "credentials": {
+        "googleApi": "YOUR_GOOGLE_ACCOUNT_CREDENTIAL_NAME"
+      }
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

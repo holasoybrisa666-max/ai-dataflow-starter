@@ -57,12 +57,25 @@ ai_dataflow_starter/
 5. Visit in browser: http://127.0.0.1:5000
 
 ## 5. Screenshots
-- Project structure  
-- Flask backend running  
-- n8n workflow success  
-- Google Sheets sync  
-- Frontend analysis UI  
-- PostgreSQL dashboard
+
+### Project structure
+![Project structure](screenshots/project_structure.png)
+
+### Flask backend running
+![Flask backend running](screenshots/flask_backend_running.png)
+
+### n8n workflow success
+![n8n workflow success](screenshots/n8n_workflow_success.png)
+
+### Google Sheets sync
+![Google Sheets sync](screenshots/google_sheet_sync.png)
+
+### Frontend analysis UI
+![Frontend analysis UI](screenshots/frontend_analysis_ui.png)
+
+### PostgreSQL dashboard
+![PostgreSQL dashboard](screenshots/postgres_dashboard.png)
+
 
 ## 6. Tech Stack
 - Flask  

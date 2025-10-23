@@ -56,7 +56,8 @@ ai_dataflow_starter/
 5. 打开浏览器访问 http://127.0.0.1:5000
 
 ## 五、截图展示
-- 项目文件结构  
+- 项目文件结构
+- ![系统界面](images/project_structure.png)
 - Flask 服务运行  
 - n8n 自动化流程  
 - Google Sheet 数据同步  
